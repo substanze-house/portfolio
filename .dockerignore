@@ -1,0 +1,13 @@
+node_modules
+.next
+.git
+.env
+.env.*
+!.env.production.example
+.local
+.review
+.taste-skill
+backend
+models
+*.tsbuildinfo
+*.zip

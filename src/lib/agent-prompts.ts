@@ -1,0 +1,2 @@
+export const customerServicePrompt='Quiero probar una demo de atención al cliente adaptada a mi negocio. Pregúntame primero a qué me dedico y qué suelen consultar mis clientes; si ya lo sabes por este hilo, úsalo sin volver a preguntarlo.';
+export const businessDiscoveryPrompt='Quiero ver cómo encajaría Studio en mi negocio. Ayúdame a concretar una consulta habitual de mis clientes y a probarla con un agente.';

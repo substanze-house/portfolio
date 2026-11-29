@@ -1,0 +1,9 @@
+export type Project = { id: string; name: string; description: string; created_at: string };
+export type Voice = { id: string; name: string; locale: string; region: string; style: string; speed: number; provider: string; created_at: string };
+export type Agent = { id: string; name: string; role: string; instructions: string; project_id: string; voice_id: string; status: 'draft' | 'ready'; created_at: string };
+export type Message = { role: 'user' | 'assistant'; content: string };
+export type Conversation = { id: string; agent_id: string; title: string; messages: Message[]; agent_snapshot: { name: string; role: string; instructions: string; voice: string; locale: string }; mode: string; created_at: string };
+export type Simulation = { id: string; agent_id: string; conversation_id: string; scenario: string; status: string; created_at: string; result: { turns: number; checks: { name: string; passed: boolean }[]; note: string } };
+export type Adapter = { id: string; name: string; status: string; detail: string };
+export type Scenario = { id: string; name: string };
+export type Data = { projects: Project[]; voices: Voice[]; agents: Agent[]; conversations: Conversation[]; simulations: Simulation[]; adapters: Adapter[]; scenarios: Scenario[]; health: { status: string; database: string; mode: string } };

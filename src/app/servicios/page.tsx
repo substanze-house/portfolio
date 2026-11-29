@@ -1,0 +1,4 @@
+import {ServiceList} from '@/components/service-list';
+import Link from 'next/link';
+export const metadata={title:'Servicios para agentes conversacionales',description:'Diagnóstico, creación y mejora continua: alcance y entregables de cada servicio de Substanze.',alternates:{canonical:'/servicios'}};
+export default function Services(){return <main id="contenido" className="wrap services-page"><div className="service-page-intro"><span className="editorial-label">Servicios</span><h1>El trabajo que tu agente<br/>necesita ahora.</h1><p>Para equipos de atención y empresas que desarrollan agentes. Definimos qué vamos a revisar, qué vamos a construir y cómo comprobar el resultado.</p></div><ServiceList/><section className="closing"><h2>¿No tienes claro por dónde empezar?</h2><p>Cuéntanos el objetivo y el estado actual de tu agente.</p><Link className="button primary" href="/contacto">Cuéntanos tu caso</Link></section></main>}
