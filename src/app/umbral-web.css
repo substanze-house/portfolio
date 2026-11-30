@@ -10,3 +10,4 @@ body:not(:has(.sz-home)) :is(.chat-launch,.assistant-dialog,.agent-entry,.previe
 
 /* Current robot wordmark: matches the desktop product. */
 .sz-brand>span{font:650 25px/1.1 Inter,Arial,sans-serif;letter-spacing:-.045em}.sz-brand-house{font:inherit;color:inherit}.brand{font-family:Inter,Arial,sans-serif;font-weight:650}.sz-footer .sz-brand>span{font-size:23px}@media(max-width:639px){.sz-brand>span{font-size:21px}.sz-footer .sz-brand>span{font-size:23px}}
+.sz-contact{display:flex;flex-direction:column;align-items:flex-start;gap:0}.sz-contact>svg{width:144px;height:112px;margin:0 0 24px}.sz-contact>h3{margin:0 0 8px!important}.sz-contact>a{flex-shrink:0}
