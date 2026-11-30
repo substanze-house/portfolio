@@ -1,7 +1,6 @@
 export const profile = {
   name: 'Antonio Jose De Padua Perez',
   role: 'AI Engineer / desarrollador de software con IA',
-  location: 'Remoto · Español',
   phone: '+34 619 60 54 71',
   phoneLink: 'tel:+34619605471',
   email: 'substanze@substanze.ai',
