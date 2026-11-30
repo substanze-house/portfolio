@@ -11,3 +11,4 @@ backend
 models
 *.tsbuildinfo
 *.zip
+.pages-build

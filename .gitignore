@@ -29,3 +29,5 @@ models/
 *.sqlite*
 *.log
 *.tsbuildinfo
+
+.pages-build/

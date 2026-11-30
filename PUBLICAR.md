@@ -1,30 +1,38 @@
-# Publicar el portfolio en substanze.ai
+# Publicación en substanze.ai
 
-El portfolio es una aplicación Next.js con salida standalone. El dominio canónico, los metadatos sociales y el sitemap usan https://substanze.ai. Contacto: substanze@substanze.ai y +34 619 60 54 71.
+El portfolio está publicado en https://substanze.ai mediante Cloudflare Pages, proyecto `substanze`, rama de producción `main`. El código permanece en el repositorio privado. No cambiar DNS ni registros de correo para actualizarlo.
 
-Antes de sustituir la web actual, confirmar qué alojamiento y repositorio gestionan substanze.ai y que admiten una aplicación Next.js/Node.js. Esta entrega conserva la web actual del dominio hasta que se despliegue expresamente.
+## Preparar una actualización
 
-## Opción con alojamiento para Next.js
-
-Importar esta carpeta en el proveedor elegido. Instalar con `npm ci`, compilar con `npm run build` y configurar `NEXT_PUBLIC_SITE_URL=https://substanze.ai` antes de compilar y `ASSISTANT_ALLOWED_ORIGIN=https://substanze.ai` en ejecución. Asociar substanze.ai en el panel del proveedor y aplicar sus registros DNS. El proveedor debe gestionar HTTPS. No subir archivos .env.local, modelos ni datos locales.
-
-## Opción con servidor y Docker
-
-El Dockerfile compila las dependencias para Linux; no utiliza una compilación de Windows.
+Requiere Node.js 24 y la herramienta oficial Wrangler de Cloudflare.
 
 ```sh
-docker build -t substanze-portfolio .
-docker run -d --name substanze-portfolio --restart unless-stopped -p 127.0.0.1:3100:3100 substanze-portfolio
+npm ci
+npm run build:pages
+wrangler login --scopes account:read user:read pages:write
+wrangler pages deploy .pages-build/out --project-name=substanze --branch=portfolio-preview
 ```
 
-Configurar el proxy HTTPS del servidor para substanze.ai hacia http://127.0.0.1:3100. Conservar Host y X-Forwarded-Proto. Apuntar el DNS del dominio a ese servidor y activar el certificado HTTPS antes de anunciar la web. El contenedor se ejecuta sin privilegios de administrador.
+La salida publicable es `.pages-build/out`. No subir el código fuente, archivos de entorno ni el ZIP del repositorio como contenido web. La compilación para Pages excluye el puente privado de IA y conserva el estado desconectado de las demos mediante un Worker mínimo.
 
-## Comprobaciones después de asociar el dominio
+## Comprobar y activar
 
-- La portada, las capturas ampliadas y el menú funcionan en móvil.
-- El correo abre substanze@substanze.ai y el teléfono abre +34619605471.
-- /robots.txt, /sitemap.xml y /opengraph-image responden sin errores.
-- La versión de www redirige a https://substanze.ai si se configura www.
-- El asistente de las páginas antiguas aparece desconectado: no se incluye ni publica el backend local ni claves de modelos. La demo de Studio conserva su comportamiento de demostración.
+```sh
+VERIFY_URL=https://portfolio-preview.substanze.pages.dev npm run verify:http
+wrangler pages deploy .pages-build/out --project-name=substanze --branch=main
+VERIFY_URL=https://substanze.ai npm run verify:http
+```
 
-Esta entrega prepara la publicación; no modifica DNS ni despliega el dominio. La imagen Docker debe compilarse y probarse en el servidor Linux de destino.
+En PowerShell, definir la variable con `$env:VERIFY_URL='https://substanze.ai'` antes de ejecutar `npm run verify:http`.
+
+Comprobar imágenes, menú móvil, correo substanze@substanze.ai, teléfono +34 619 60 54 71 y la imagen social /opengraph-image. Los encabezados conservan los enlaces de contacto sin transformaciones del HTML y almacenan los recursos versionados en caché.
+
+## Recuperar una versión anterior
+
+Cloudflare conserva los despliegues en Workers & Pages → substanze → Deployments. Desde ahí se puede restaurar una versión de producción anterior. La última versión de la web antigua es `73532b02-a722-4e23-bfdf-c76dc027bf00`.
+
+El proyecto utiliza Direct Upload: los cambios en GitHub no se publican automáticamente. Repetir compilación, comprobación y despliegue para cada actualización.
+
+## Ejecución local con servidor
+
+`npm run build` conserva la salida standalone de Next.js. El Dockerfile sigue disponible para instalaciones con Node.js. Esta variante es independiente de la exportación de Pages.

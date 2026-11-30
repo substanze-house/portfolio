@@ -22,7 +22,7 @@ for(const path of paths){
 }
 for(const path of localLinks){assert.equal((await fetch(base+path)).status,200,`broken internal link: ${path}`);}
 const voice=await fetch(base+'/voz',{redirect:'manual'});
-assert.equal(voice.status,307);assert.equal(voice.headers.get('location'),'/voz-y-acentos');
+assert.equal(voice.status,307);assert.equal(new URL(voice.headers.get('location'),base).href,new URL('/voz-y-acentos',base).href);
 const status=await fetch(base+'/api/assistant/status');
 assert.equal(status.status,200);
 const state=await status.json();
