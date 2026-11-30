@@ -1,0 +1,2 @@
+export function SubstanzeMark({className=''}:{className?:string}){return <svg className={className} viewBox="0 0 96 88" fill="currentColor" aria-hidden="true"><path fillRule="evenodd" d="M8 8H76V44H48V52H8V8ZM18 18V42H38V34H66V18Z"/><path fillRule="evenodd" d="M18 44H48V34H88V80H18V44ZM28 54V70H78V44H58V54Z"/></svg>}
+export function SubstanzeBrand(){return <span className="sz-brand"><SubstanzeMark/><span>substanze<span className="sz-brand-house">house</span></span></span>}

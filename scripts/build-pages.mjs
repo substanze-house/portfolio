@@ -29,6 +29,23 @@ await new Promise((resolve,reject)=>{
  child.once('error',reject);child.once('exit',code=>code===0?resolve():reject(Error('Static build failed: '+code)));
 });
 const out=path.join(build,'out');
+// Windows can export RSC segment filenames as nested folders (Next.js #85374).
+// Retain those files and also emit the flat names requested by the client router.
+async function normalizeSegments(dir){
+ for(const entry of await fs.readdir(dir,{withFileTypes:true})){
+  const file=path.join(dir,entry.name);
+  if(entry.isDirectory())await normalizeSegments(file);
+  else if(entry.name.endsWith('.txt')){
+   const parts=path.relative(out,file).split(path.sep);
+   const segment=parts.findIndex(part=>part.startsWith('__next.'));
+   if(segment>=0&&segment<parts.length-1){
+    const flat=path.join(out,...parts.slice(0,segment),parts.slice(segment).join('.'));
+    await fs.copyFile(file,flat);
+   }
+  }
+ }
+}
+await normalizeSegments(out);
 for(const file of ['_headers','_worker.js','_routes.json'])await fs.copyFile(path.join(root,'deployment/pages',file),path.join(out,file));
 let files=0,bytes=0;async function count(dir){for(const entry of await fs.readdir(dir,{withFileTypes:true})){const file=path.join(dir,entry.name);if(entry.isDirectory())await count(file);else{files++;bytes+=(await fs.stat(file)).size}}}await count(out);
 if(!await exists(path.join(out,'index.html'))||!await exists(path.join(out,'404.html')))throw Error('Missing static pages');

@@ -36,3 +36,8 @@ El proyecto utiliza Direct Upload: los cambios en GitHub no se publican automát
 ## Ejecución local con servidor
 
 `npm run build` conserva la salida standalone de Next.js. El Dockerfile sigue disponible para instalaciones con Node.js. Esta variante es independiente de la exportación de Pages.
+
+## Compilaciones en Windows
+
+El script build:pages también conserva los nombres planos de los segmentos RSC que solicita el navegador. Es una adaptación de la exportación estática en Windows documentada en https://github.com/vercel/next.js/issues/85374. No modifica Next.js ni sus dependencias.
+

@@ -31,3 +31,6 @@ models/
 *.tsbuildinfo
 
 .pages-build/
+
+.taste-skill/
+.wrangler/
