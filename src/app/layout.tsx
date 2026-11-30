@@ -7,6 +7,8 @@ import './redesign.css';
 import './public-web.css';
 import './studio-demo.css';
 import './commercial.css';
+import './substanze.css';
+import './umbral-web.css';
 const origin=process.env.NEXT_PUBLIC_SITE_URL||'https://substanze.ai';
 const description='Portfolio de desarrollo de software e ingeniería de IA. Arquitectura, agentes, herramientas, memoria e inferencia local en productos propios.';
 export const metadata:Metadata={metadataBase:new URL(origin),title:{default:`${profile.name} · Desarrollador de software con IA`,template:`%s | ${profile.name}`},description,openGraph:{type:'website',locale:'es_ES',siteName:profile.name,title:`${profile.name} · Desarrollador de software con IA`,description},twitter:{card:'summary_large_image'},icons:{icon:'/icon.svg'}};
