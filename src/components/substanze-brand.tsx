@@ -1,2 +1,10 @@
-export function SubstanzeMark({className=''}:{className?:string}){return <svg className={className} viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M8 8L29 17V48L8 57Z M56 8L35 17V48L56 57Z"/><path d="M29 48H35"/></svg>}
+import type {SVGProps} from 'react';
+/** Same neutral robot geometry as the desktop Harness. */
+export function SubstanzeMark(props:SVGProps<SVGSVGElement>){return <svg viewBox="0 0 104 80" aria-hidden="true" {...props}>
+ <g fill="#32d7ef"><rect x="11" y="27" width="82" height="48" rx="20"/><rect x="3" y="36" width="98" height="15" rx="7"/><circle cx="32" cy="31" r="24"/><circle cx="72" cy="28" r="27"/></g>
+ <ellipse cx="32" cy="31" rx="18" ry="19" fill="#edfaff"/><ellipse cx="72" cy="29" rx="19" ry="20" fill="#edfaff"/>
+ <g fill="#050d17"><ellipse cx="36" cy="31" rx="9" ry="10"/><ellipse cx="69" cy="29" rx="9" ry="10"/></g>
+ <g fill="#edfaff"><circle cx="39" cy="27" r="3"/><circle cx="72" cy="25" r="3"/></g>
+ <path d="M45 60Q52 66 60 60" fill="none" stroke="#050d17" strokeWidth="3" strokeLinecap="round"/>
+</svg>}
 export function SubstanzeBrand(){return <span className="sz-brand"><SubstanzeMark/><span>Substanze<span className="sz-brand-house">House</span></span></span>}
