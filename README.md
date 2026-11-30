@@ -28,3 +28,11 @@ Contacto: substanze@substanze.ai.
 El robot cian de SubstanzeHouse se comparte con el Harness de escritorio. La portada muestra capturas actuales del chat y del selector de gestos, realizadas con un perfil vacío de demostración. El logotipo también está presente en el favicon y en la imagen para compartir enlaces.
 
 La web presenta el producto y su estado de desarrollo. Las capturas no ejecutan modelos. Consultar [la identidad actual](docs/brand/IDENTIDAD.md).
+
+## Revisar mi trabajo
+
+- Web publicada: [substanze.ai](https://substanze.ai).
+- Aplicación de escritorio: [código del Harness](https://github.com/substanze-house/harness).
+- Este repositorio contiene el código del portfolio, con enlaces directos a ambos proyectos en la web.
+
+Copyright © 2026 Antonio Jose De Padua Perez. La visibilidad pública permite revisar el trabajo; no se concede una licencia general de reutilización del código propio. Las licencias y atribuciones de terceros se conservan.
